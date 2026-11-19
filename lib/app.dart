@@ -255,14 +255,12 @@ class SellerShell extends StatelessWidget {
             ? AppBar(
                 title: Row(
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: Image.asset(
-                        'assets/brand/logo.webp',
-                        height: 36,
-                        errorBuilder: (_, _, _) =>
-                            const Icon(Icons.storefront),
-                      ),
+                    Image.asset(
+                      'assets/brand/al-majma-logo-white.png',
+                      height: 30,
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, _, _) =>
+                          const Icon(Icons.storefront, color: Colors.white),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
@@ -278,7 +276,7 @@ class SellerShell extends StatelessWidget {
                             ),
                           ),
                           const Text(
-                            'سريع مارت',
+                            'المجمع',
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w400,
@@ -371,7 +369,7 @@ class SellerApp extends StatelessWidget {
       listenable: app,
       builder: (context, _) {
         return MaterialApp.router(
-          title: 'سريع مارت - تاجر',
+          title: 'المجمع - تاجر',
           debugShowCheckedModeBanner: false,
           locale: const Locale('ar'),
           supportedLocales: const [Locale('ar')],

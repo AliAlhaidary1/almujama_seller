@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'config.dart';
 import 'brand_config.dart';
 
-/// Sarea Mart Vendor brand palette.
+/// Al-Majma (المجمع) Seller brand palette.
 abstract final class AppColors {
   static Color navy = BrandConfig.defaults.navy;
   static Color orange = BrandConfig.defaults.orange;

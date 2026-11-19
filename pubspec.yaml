@@ -1,5 +1,5 @@
 name: sareemart_seller
-description: سريع مارت - تاجر
+description: المجمع — تطبيق التاجر.
 publish_to: "none"
 version: 1.0.3+3
 
@@ -38,6 +38,7 @@ flutter:
 flutter_launcher_icons:
   android: ic_launcher
   ios: false
-  image_path: assets/brand/sareemart-launcher.png
+  image_path: assets/brand/al-majma-launcher.png
   adaptive_icon_background: '#FFFFFF'
-  adaptive_icon_foreground: assets/brand/sareemart-launcher.png
+  adaptive_icon_foreground: assets/brand/al-majma-adaptive-fg.png
+  adaptive_icon_monochrome: assets/brand/al-majma-monochrome.png

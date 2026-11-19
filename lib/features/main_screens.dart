@@ -5363,7 +5363,7 @@ class AccountScreen extends StatelessWidget {
             const SizedBox(height: 16),
             Center(
               child: Text(
-                'سريع مارت - تاجر • الإصدار ${AppConfig.appVersion}',
+                'المجمع - تاجر • الإصدار ${AppConfig.appVersion}',
                 style: const TextStyle(
                   fontSize: 11,
                   color: AppColors.textSecondary,

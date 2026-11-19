@@ -15,7 +15,7 @@ class BrandConfig {
 
   static const defaults = BrandConfig(
     version: 1,
-    identity: {'name_ar': 'سريع مارت - تاجر', 'name_en': 'Sarea Mart - Vendor'},
+    identity: {'name_ar': 'المجمع - تاجر', 'name_en': 'Almujama - Seller'},
     colors: {
       'primary': '#0A2540',
       'accent': '#FF6B00',

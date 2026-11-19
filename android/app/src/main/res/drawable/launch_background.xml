@@ -1,6 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- لون كحلي سادة فقط — بدون شعار، حتى تكون شاشة البداية واحدة
-         (شعار سريع مارت المتحرك يظهر في شاشة Flutter مباشرة) -->
+    <!-- Al-Majma: navy splash with centered white wordmark (matches Flutter splash) -->
     <item android:drawable="@color/splash_background" />
+    <item
+        android:width="260dp"
+        android:height="135dp"
+        android:gravity="center"
+        android:drawable="@drawable/splash_logo" />
 </layer-list>
