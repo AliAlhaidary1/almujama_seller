@@ -846,6 +846,8 @@ class _SellerOrderNewDetailsScreenState
     final courier = J.map(order['delivery_assignment']);
     final sellerTask = J.map(order['seller_delivery_task']);
     final cancelled = fulfillment == 'cancelled';
+    final terminalDelivery =
+        cancelled || J.str(order['delivery_status']) == 'delivered';
     final canCancel =
         !cancelled && fulfillment != 'delivered' && fulfillment != 'completed';
     return Scaffold(
@@ -955,7 +957,7 @@ class _SellerOrderNewDetailsScreenState
             ),
           ],
           const SizedBox(height: 12),
-          if (app.canWrite && !cancelled)
+          if (app.canWrite && !terminalDelivery)
             Wrap(
               spacing: 8,
               runSpacing: 8,

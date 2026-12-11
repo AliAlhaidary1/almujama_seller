@@ -114,6 +114,47 @@ class PanelApi {
     );
   }
 
+  /// Role-aware assistant request. Uses a longer receive timeout because the
+  /// shared AI engine may call authoritative Laravel tools before answering.
+  Future<ApiResult> assistantAsk(
+    String question, {
+    List<Map<String, String>> history = const [],
+    String? conversationId,
+  }) {
+    return _guard(
+      () => _dio.post(
+        'assistant/ask',
+        data: {
+          'question': question,
+          if (history.isNotEmpty) 'history': history,
+          if (conversationId != null && conversationId.trim().isNotEmpty)
+            'conversation_id': conversationId.trim(),
+        },
+        options: Options(receiveTimeout: const Duration(seconds: 95)),
+      ),
+      path: 'assistant/ask',
+      method: 'POST',
+    );
+  }
+
+  Future<ApiResult> confirmAction(int actionId, {String? conversationId}) =>
+      post('assistant/action/confirm/$actionId', {
+        if (conversationId != null && conversationId.trim().isNotEmpty)
+          'conversation_id': conversationId.trim(),
+      });
+
+  Future<ApiResult> rejectAction(int actionId) =>
+      post('assistant/action/reject/$actionId');
+
+  Future<ApiResult> listAlerts({int limit = 20}) =>
+      get('assistant/alerts', {'limit': limit});
+
+  Future<ApiResult> updateAlert(int id, String status) =>
+      post('assistant/alerts/$id', {'status': status});
+
+  Future<ApiResult> listConversations({int limit = 20, int offset = 0}) =>
+      get('assistant/conversations', {'limit': limit, 'offset': offset});
+
   Future<ApiResult> postForm(String path, FormData data) {
     return _guard(
       () => _dio.post(path, data: data),
@@ -122,7 +163,10 @@ class PanelApi {
     );
   }
 
-  Future<ApiResult> logout() => post('logout');
+  Future<ApiResult> logout({String? fcmToken}) => post('logout', {
+    if (fcmToken != null && fcmToken.isNotEmpty) 'fcm_token': fcmToken,
+    'firebase_project_id': 'almujama-9183f',
+  });
 
   // الباكند (AdminAuth@login) يخزّن fcm_token في UserToken{type: Seller}
   // ليصل إشعار الطلب للجهاز حتى والتطبيق مغلق.
@@ -132,6 +176,7 @@ class PanelApi {
       'password': password,
       'type': AppConfig.loginType,
       'platform': 'android',
+      'firebase_project_id': 'almujama-9183f',
       if (fcmToken != null && fcmToken.isNotEmpty) 'fcm_token': fcmToken,
     });
   }
@@ -139,13 +184,18 @@ class PanelApi {
   // تحديث توكن الدفع بعد تجدده أو عند الإقلاع.
   // المسار الأساسي seller/save_fcm_token يخزّن في UserToken{type:Seller}
   // (الذي يقرأ منه الباكند عند إشعار الطلبات) — والقديم احتياطي.
-  Future<ApiResult> saveFcmToken(String token) =>
-      post('save_fcm_token', {'token': token});
+  Future<ApiResult> saveFcmToken(String token) => post('save_fcm_token', {
+    'token': token,
+    'firebase_project_id': 'almujama-9183f',
+  });
 
-  Future<ApiResult> saveSellerFcmToken(String token) => post(
-    'seller/save_fcm_token',
-    {'token': token, 'fcm_token': token, 'platform': 'android'},
-  );
+  Future<ApiResult> saveSellerFcmToken(String token) =>
+      post('seller/save_fcm_token', {
+        'token': token,
+        'fcm_token': token,
+        'platform': 'android',
+        'firebase_project_id': 'almujama-9183f',
+      });
 
   Future<ApiResult> forgotPasswordOtp(String mobile) {
     return post('forget-password-otp', {
@@ -547,9 +597,7 @@ class PanelApi {
     required String status,
   }) => post('seller/seller_orders/$id/fulfillment', {'status': status});
   Future<ApiResult> sellerOrderCancel({required dynamic id, String? reason}) =>
-      post('seller/seller_orders/$id/cancel', {
-        'reason': ?reason,
-      });
+      post('seller/seller_orders/$id/cancel', {'reason': ?reason});
   // رفض صنف: POST seller/seller_orders/{id}/reject-item {order_item_id*, reason?}
   Future<ApiResult> sellerOrderRejectItem({
     required dynamic id,

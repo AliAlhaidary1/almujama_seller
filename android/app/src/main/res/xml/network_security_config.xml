@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <!-- Lab/emulator loopbacks only: cleartext permitted ONLY for 127.0.0.1,
+         localhost and the emulator host alias. Everything else stays TLS. -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>`n        <domain includeSubdomains="false">172.17.9.25</domain>`n        <domain includeSubdomains="false">192.168.137.1</domain>
+    </domain-config>
+</network-security-config>

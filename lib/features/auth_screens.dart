@@ -33,30 +33,35 @@ class AuthNavyHeader extends StatelessWidget {
         child: Stack(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(22, 26, 22, 22),
+              padding: const EdgeInsets.fromLTRB(18, 30, 18, 20),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(
-                        child: Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: Image.asset(
-                            'assets/brand/al-majma-logo-white.png',
-                            height: 64,
-                            fit: BoxFit.contain,
-                          ),
-                        ),
-                      ),
-                    ],
+                  // Almujama banner: the orange logo fills the top of the
+                  // login header instead of a small inline mark.
+                  SizedBox(
+                    height: 116,
+                    width: double.infinity,
+                    child: Image.asset(
+                      'assets/brand/al-majma-logo-white.png',
+                      width: double.infinity,
+                      height: 116,
+                      fit: BoxFit.contain,
+                    ),
                   ),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 14),
                   Container(
-                    height: 1,
-                    color: Colors.white.withValues(alpha: 0.14),
+                    height: 2,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.transparent,
+                          AppColors.orange,
+                          Colors.transparent,
+                        ],
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 14),
                   Row(

@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "438913630817",
+    "project_id": "almujama-9183f",
+    "storage_bucket": "almujama-9183f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:438913630817:android:a281bd2b1024c22a686020",
+        "android_client_info": {
+          "package_name": "com.sreamart.sreamart_customer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCTRiPEpnEIibKrSsiqfJqKVXhLOp3EMOk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:438913630817:android:c76d7f7d88f8b722686020",
+        "android_client_info": {
+          "package_name": "com.sreamart.sreamart_delivery"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCTRiPEpnEIibKrSsiqfJqKVXhLOp3EMOk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:438913630817:android:15d299f93c9dd583686020",
+        "android_client_info": {
+          "package_name": "com.sreamart.sreamart_seller"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCTRiPEpnEIibKrSsiqfJqKVXhLOp3EMOk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

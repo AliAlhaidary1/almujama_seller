@@ -6,6 +6,7 @@ import 'core/app_controller.dart';
 import 'core/formatters.dart';
 import 'core/json_util.dart';
 import 'core/theme.dart';
+import 'features/assistant/assistant_screen.dart';
 import 'features/auth_screens.dart';
 import 'features/main_screens.dart';
 import 'features/manage_screens.dart';
@@ -209,6 +210,7 @@ GoRouter buildRouter() {
       GoRoute(path: '/bulk', builder: (_, _) => const BulkUploadScreen()),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
       GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen()),
+      GoRoute(path: '/assistant', builder: (_, _) => const AssistantScreen()),
       GoRoute(
         path: '/seller-orders',
         builder: (_, _) => const SellerOrdersNewScreen(),
@@ -289,6 +291,11 @@ class SellerShell extends StatelessWidget {
                   ],
                 ),
                 actions: [
+                  IconButton(
+                    tooltip: 'المساعد الذكي',
+                    icon: const Icon(Icons.smart_toy_outlined),
+                    onPressed: () => showAssistantSheet(context),
+                  ),
                   IconButton(
                     key: isHome ? AppTutorialKeys.notifications : null,
                     tooltip: 'الطلبات',
